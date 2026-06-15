@@ -1,6 +1,6 @@
 services:
   waha:
-    image: devlikeapro/waha
+    image: devlikeapro/waha:2026.5.1
     container_name: waha
     restart: unless-stopped
     ports:
@@ -8,11 +8,9 @@ services:
     volumes:
       - waha-sessions:/app/.sessions
     environment:
-      # Set fixed credentials (recommended untuk development)
-      # Jika tidak diset, WAHA akan generate random password setiap restart
-      - WAHA_API_KEY=waha-secret-key-change-this-for-production
+      - WAHA_API_KEY=CHANGE_ME_WAHA_API_KEY_HERE
       - WAHA_DASHBOARD_USERNAME=admin
-      - WAHA_DASHBOARD_PASSWORD=admin123
+      - WAHA_DASHBOARD_PASSWORD=CHANGE_ME_STRONG_PASSWORD_HERE
       - WAHA_LOG_LEVEL=info
     networks:
       - local-dev-network
@@ -22,6 +20,11 @@ services:
       timeout: 10s
       retries: 3
       start_period: 40s
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 512M
 
 volumes:
   waha-sessions:

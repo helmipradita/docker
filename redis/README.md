@@ -1,88 +1,58 @@
-# 🔴 Redis
+# Redis
 
 In-memory data store for BullMQ job queues and caching.
 
-## 🚀 Quick Start
-
-Run `./create-network.sh` from the repository root once to prepare the shared Docker network.
+## Quick Start
 
 ```bash
-# Start
-docker compose up -d
-
-# Stop
-docker compose down
-
-# Logs
-docker compose logs -f
-
-# CLI
-docker exec -it redis redis-cli -a Password123!
+make up-redis    # from root (recommended)
+# or: docker compose up -d
 ```
 
-## 📡 Connection Details
+## Connection Details
 
 | Property | Value |
 |----------|-------|
-| **Host** | `localhost` |
-| **Port** | `6379` |
-| **Password** | `Password123!` |
+| **Host** | `localhost` (host) / `redis` (containers) |
+| **Port** | `${REDIS_PORT}` (default: 6379) |
+| **Password** | `${REDIS_PASSWORD}` |
 | **Database** | `0` |
 
-## 🔧 Tools
+All values are set in `.env` at the repository root.
+
+## Tools
 
 ### Redis CLI
+
 ```bash
 # Connect
-docker exec -it redis redis-cli -a Password123!
+docker exec -it redis redis-cli -a "$REDIS_PASSWORD"
 
 # Commands
 > PING
 PONG
-
 > KEYS *
-1) "bull:upgrade-user-role:wait"
-2) "bull:send-email-simulation:completed"
+```
 
-> LLEN bull:upgrade-user-role:wait
-(integer) 3
+### From Application
+
+```env
+REDIS_HOST=localhost
+REDIS_PORT=6379
+REDIS_PASSWORD=<from .env>
 ```
 
 ### Redis Insight
+
 See [redis-insight/README.md](../redis-insight/README.md)
 
-### From Application
-```typescript
-// src/shared/infrastructure/redis/connection.ts
-export const redisConnection = new Redis({
-  host: 'localhost',
-  port: 6379,
-  password: 'Password123!'
-});
-```
+## Network
 
-## 🌐 Network
+- Container name: `redis`
+- Network: `local-dev-network`
 
-Container Name: `redis`  
-Network: `local-dev-network`
-
-**From other containers:**
-```
-Host: redis
-Port: 6379
-Password: Password123!
-```
-
-## 📊 BullMQ Queues
+## BullMQ Queues
 
 ```bash
-# View queues
-docker exec -it redis redis-cli -a Password123! KEYS "bull:*"
-
-# Queue stats
-docker exec -it redis redis-cli -a Password123!
-> LLEN bull:upgrade-user-role:wait
-> LLEN bull:upgrade-user-role:active
-> LLEN bull:upgrade-user-role:completed
-> LLEN bull:upgrade-user-role:failed
+docker exec -it redis redis-cli -a "$REDIS_PASSWORD" KEYS "bull:*"
 ```

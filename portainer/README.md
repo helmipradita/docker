@@ -1,48 +1,41 @@
-# 🛠️ Portainer
+# Portainer
 
-Portainer Community Edition web UI for managing local Docker resources.
+Portainer Community Edition web UI for Docker management.
 
-## 🚀 Quick Start
-
-Run `./create-network.sh` from the repository root once to prepare the shared Docker network.
+## Quick Start
 
 ```bash
-# Start
-docker compose up -d
-
-# Stop
-docker compose down
-
-# Logs
-docker compose logs -f
+make up-portainer    # from root (recommended)
+# or: docker compose up -d
 ```
 
-First launch prompts you to set an admin password, then choose **Get Started** to manage the local Docker environment.
-
-## 📡 Access
+## Access
 
 | Protocol | URL |
 |----------|-----|
 | HTTP | [http://localhost:9000](http://localhost:9000) |
 | HTTPS | [https://localhost:9443](https://localhost:9443) |
 
-## 🌐 Network & Volumes
+First launch will prompt for admin password. Local Docker environment is accessible via socket mount.
 
-- Container Name: `portainer`
-- Network: `local-dev-network`
+## Network & Volumes
+
+- Container name: `portainer`
+- Network: `${NETWORK_NAME}` (default: `local-dev-network`)
 - Persistent data: `portainer-data` volume
-- Binds `/var/run/docker.sock` for Docker daemon access
+- Binds `/var/run/docker.sock` for local Docker daemon access
 
-## 🔧 Useful commands
+## Commands
 
 ```bash
-# Restart
-docker compose restart
+docker compose logs -f    # View logs
+docker compose restart     # Restart
+docker compose down        # Stop
+```
 
-# Upgrade to latest image
+## Update
+
+```bash
 docker compose pull
 docker compose up -d
-
-# Inspect data volume
-docker volume inspect portainer-data
 ```

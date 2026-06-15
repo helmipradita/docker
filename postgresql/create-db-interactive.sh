@@ -7,7 +7,7 @@ set -e
 
 # Configuration
 CONTAINER_NAME=${POSTGRES_CONTAINER_NAME:-postgres}
-ADMIN_USER="helmipradita"
+ADMIN_USER="${POSTGRES_USER:-postgres}"
 POSTGRES_DB="postgres"
 
 # Color codes untuk output yang lebih menarik

@@ -1,15 +1,19 @@
 services:
   postgres-exporter:
-    image: quay.io/prometheuscommunity/postgres-exporter:v0.15.0
+    image: quay.io/prometheuscommunity/postgres-exporter:v0.19.1
     container_name: postgres-exporter
     restart: unless-stopped
     environment:
-      # connect ke Postgres laptop (container "postgres")
-      DATA_SOURCE_NAME: "postgresql://exporter:exporter_secret_change_me@postgres:5432/belajar_typescript_restful_api?sslmode=disable"
+      DATA_SOURCE_NAME: "postgresql://exporter:CHANGE_ME_STRONG_PASSWORD_HERE@postgres:5432/app_dev?sslmode=disable"
     ports:
-      - "9187:9187"     # penting: biar bisa diakses dari VM via Tailscale
+      - "9187:9187"
     networks:
       - local-dev-network
+    deploy:
+      resources:
+        limits:
+          cpus: "0.25"
+          memory: 128M
 
 networks:
   local-dev-network:

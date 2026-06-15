@@ -1,9 +1,10 @@
 services:
   redis:
-    image: redis:7-alpine
+    image: redis:8.8.0-alpine
     container_name: redis
     restart: unless-stopped
-    command: redis-server --requirepass "Password123!" --appendonly yes
+    command: >
+      sh -c "redis-server --requirepass \"CHANGE_ME_STRONG_PASSWORD_HERE\" --appendonly yes"
     ports:
       - "6379:6379"
     volumes:
@@ -11,10 +12,15 @@ services:
     networks:
       - local-dev-network
     healthcheck:
-      test: ["CMD-SHELL", "redis-cli --no-auth-warning -a 'Password123!' ping | grep PONG"]
+      test: ["CMD-SHELL", "redis-cli --no-auth-warning -a \"CHANGE_ME_STRONG_PASSWORD_HERE\" ping | grep PONG"]
       interval: 10s
       timeout: 5s
       retries: 5
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 512M
 
 volumes:
   redis-data:

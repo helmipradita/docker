@@ -4,19 +4,9 @@ Apache Kafka event streaming platform with web-based UI.
 
 ## 🚀 Quick Start
 
-Run `./create-network.sh` from the repository root once to prepare the shared Docker network.
-
 ```bash
-# Start (includes Zookeeper, Kafka, Kafka UI)
-docker compose up -d
-
-# Stop
-docker compose down
-
-# Logs
-docker compose logs -f kafka
-docker compose logs -f zookeeper
-docker compose logs -f kafka-ui
+make up-kafka    # from root (recommended)
+# or: docker compose up -d
 ```
 
 ## 📡 Connection Details

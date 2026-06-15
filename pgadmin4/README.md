@@ -1,61 +1,46 @@
-# 🐘 pgAdmin 4
+# pgAdmin 4
 
-Web-based administration UI for PostgreSQL running alongside the local development stack.
+Web-based administration UI for PostgreSQL.
 
-## 🚀 Quick Start
-
-Run `../create-network.sh` from the repository root once to ensure the shared Docker network exists.
+## Quick Start
 
 ```bash
-# Start
-docker compose up -d
-
-# Stop
-docker compose down
-
-# Logs
-docker compose logs -f
+make up-pgadmin4    # from root (recommended)
+# or: docker compose up -d
 ```
 
-## 📡 Access
+## Access
 
-| Protocol | URL | Notes |
-|----------|-----|-------|
-| HTTP | http://localhost:5050 | default port, change in `docker-compose.yml` |
-| HTTPS | not enabled | enable by supplying custom certificates |
+| Protocol | URL |
+|----------|-----|
+| HTTP | http://localhost:5050 |
 
 ### Default login
 
-- **Email:** `admin@example.com`
-- **Password:** `ChangeMe123!`
+- **Email:** `${PGADMIN_DEFAULT_EMAIL}` (default: `admin@example.com`)
+- **Password:** `${PGADMIN_DEFAULT_PASSWORD}`
 
-To change these credentials, edit the values in `docker-compose.yml` and restart the container.
+Credentials are set in `.env` at the repository root.
 
-## 🔌 Connecting to PostgreSQL
+## Connecting to PostgreSQL
 
-A starter `servers.json` is mounted read-only and preconfigures a connection named **Local PostgreSQL** pointing at the `postgres` container on the shared network. After logging in:
+A starter `servers.json` is mounted read-only with a preconfigured connection to the `postgres` container. After logging in:
 
-1. Open "Servers" → "Local PostgreSQL".
-2. When prompted, enter the database password (e.g. `Password123!` for the bundled dev database) and optionally save it in the browser.
+1. Open "Servers" → "Local PostgreSQL"
+2. Enter the database password (`${POSTGRES_PASSWORD}`) and optionally save it.
 
 To add more servers, use the pgAdmin UI or edit `servers.json` and redeploy.
 
-## 🌐 Network & Volumes
+## Network & Volumes
 
-- Container Name: `pgadmin4`
-- Network: `local-dev-network` (created via `./create-network.sh`)
-- Persistent data: `pgadmin4_pgadmin-data`
+- Container name: `pgadmin4`
+- Network: `local-dev-network`
+- Persistent data: `pgadmin-data` volume
 
-## 🔧 Useful Commands
+## Commands
 
 ```bash
-# Restart the container without stopping
-docker compose restart
-
-# Update to the latest image
-docker compose pull
-docker compose up -d
-
-# Inspect the persistent volume
-docker volume inspect pgadmin4_pgadmin-data
+docker compose logs -f    # View logs
+docker compose restart     # Restart
+docker compose pull && docker compose up -d  # Update
 ```

@@ -1,6 +1,6 @@
 services:
   portainer:
-    image: portainer/portainer-ee:2.33.5
+    image: portainer/portainer-ce:2.39.3
     container_name: portainer
     restart: unless-stopped
     environment:
@@ -8,17 +8,35 @@ services:
     ports:
       - "9000:9000"
       - "9443:9443"
-      - "8000:8000"
     volumes:
       - portainer-data:/data
       - /var/run/docker.sock:/var/run/docker.sock
     networks:
-      - local-dev-network
+      - portainer-network
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 256M
+
+  portainer-agent:
+    image: portainer/agent:2.39.3-alpine
+    container_name: portainer-agent
+    restart: unless-stopped
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    networks:
+      - portainer-network
+    deploy:
+      resources:
+        limits:
+          cpus: "0.25"
+          memory: 128M
 
 volumes:
   portainer-data:
 
 networks:
-  local-dev-network:
+  portainer-network:
     external: true
     name: local-dev-network

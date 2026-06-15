@@ -4,7 +4,7 @@
       "Name": "Local PostgreSQL",
       "Group": "Servers",
       "Port": 5432,
-      "Username": "helmipradita",
+      "Username": "app_user",
       "Host": "postgres",
       "MaintenanceDB": "postgres",
       "SSLMode": "prefer",

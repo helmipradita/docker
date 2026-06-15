@@ -1,0 +1,20 @@
+# Docker Development Stack - Global Infrastructure
+# Start specific services: docker compose up <service> -d
+# Start everything:         docker compose up -d
+
+include:
+  - postgresql/docker-compose.yml
+  - pgadmin4/docker-compose.yml
+  - redis/docker-compose.yml
+  - redis-insight/docker-compose.yml
+  - kafka/docker-compose.yml
+  - portainer/docker-compose.yml
+  - grafana/docker-compose.yml
+  - influxdb/docker-compose.yml
+  - waha/docker-compose.yml
+  - postgres-exporter/docker-compose.yml
+
+networks:
+  local-dev-network:
+    external: true
+    name: local-dev-network

@@ -1,23 +1,27 @@
 services:
   influxdb:
-    image: influxdb:2.7.5 # pin versi, jangan latest
+    image: influxdb:3.9.3-core
     container_name: influxdb
     restart: unless-stopped
     environment:
       - TZ=Asia/Jakarta
-      - DOCKER_INFLUXDB_INIT_MODE=setup
-      - DOCKER_INFLUXDB_INIT_USERNAME=admin
-      - DOCKER_INFLUXDB_INIT_PASSWORD=password123 # ganti
-      - DOCKER_INFLUXDB_INIT_ORG=local-dev
-      - DOCKER_INFLUXDB_INIT_BUCKET=default
-      - DOCKER_INFLUXDB_INIT_RETENTION=30d
-      - DOCKER_INFLUXDB_INIT_ADMIN_TOKEN=influxdb-admin-token-123 # ganti
+      - INFLUXDB3_NODE_IDENTIFIER_PREFIX=influxdb3-dev
+      - INFLUXDB3_OBJECT_STORE=file
+      - INFLUXDB3_DB_DIR=/var/lib/influxdb3
+      - INFLUXDB3_HTTP_BIND_ADDR=0.0.0.0:8181
+    # Disable auth for local dev — use --admin-token for environments that need auth
+    command: ["serve", "--without-auth"]
     ports:
-      - "8086:8086"
+      - "8181:8181"
     volumes:
-      - influxdb-data:/var/lib/influxdb2
+      - influxdb-data:/var/lib/influxdb3
     networks:
-      - local-dev-network # sama dengan postgres/grafana/portainer kamu
+      - local-dev-network
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 1G
 
 volumes:
   influxdb-data:

@@ -7,12 +7,14 @@ Thumbs.db
 *.swp
 *.swo
 
-# Environment files
-.env
-.env.*
-!.env.example
+# Environment files (deprecated — config is in docker-compose.yml directly)
+# .env
+# .env.*
 
 # Logs & local dumps
 *.log
 *.tmp
 *.bak
+
+# Docker
+docker-compose.override.yml
