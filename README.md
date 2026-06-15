@@ -45,6 +45,12 @@ docker compose up redis -d
 | **InfluxDB** | 8181 | influxdb | `influxdb:3.9.3-core` | `make up-influxdb` |
 | **WAHA** | 3232 | waha | `devlikeapro/waha:2026.5.1` | `make up-waha` |
 | **Postgres Exporter** | 9187 | postgres-exporter | `quay.io/prometheuscommunity/postgres-exporter:v0.19.1` | `make up-postgres-exporter` |
+| **MinIO** | 9001, 9002 | minio | `quay.io/minio/minio:latest` | `make up-minio` |
+| **Dozzle** | 8888 | dozzle | `amir20/dozzle:latest` | `make up-dozzle` |
+| **MySQL** | 3307 | mysql | `mysql:8.4` | `make up-mysql` |
+| **Traefik** | 80, 8080 | traefik | `traefik:v3.3` | `make up-traefik` |
+| **Prometheus** | 9091 | prometheus | `prom/prometheus:latest` | `make up-prometheus` |
+| **Node Exporter** | 9100 | node-exporter | `prom/node-exporter:latest` | _(include with prometheus)_ |
 
 ### Resource Limits
 
@@ -63,6 +69,12 @@ docker compose up redis -d
 | **InfluxDB** | 1.0 | 1G |
 | **WAHA** | 0.5 | 512M |
 | **Postgres Exporter** | 0.25 | 128M |
+| **MinIO** | 0.5 | 512M |
+| **Dozzle** | 0.25 | 128M |
+| **MySQL** | 1.0 | 1G |
+| **Traefik** | 0.25 | 128M |
+| **Prometheus** | 0.5 | 512M |
+| **Node Exporter** | 0.25 | 128M |
 
 ## Usage Scenarios
 
@@ -73,6 +85,8 @@ Message Queue:        make up-kafka
 Monitoring:           make up-grafana up-influxdb
 Full Stack:           make up-all
 Single Service:       docker compose up postgres -d
+Storage & Logs:       make up-minio up-dozzle
+Makeup Gateway:       make up-traefik
 ```
 
 ## Configuration
@@ -288,6 +302,22 @@ DOCKER/
 ├── waha/                          # WhatsApp HTTP API
 │   ├── docker-compose.yml
 │   └── README.md
+│
+├── minio/                         # S3-compatible Object Storage
+│   └── docker-compose.yml
+│
+├── dozzle/                        # Docker Log Viewer
+│   └── docker-compose.yml
+│
+├── mysql/                         # MySQL 8.4 Database
+│   └── docker-compose.yml
+│
+├── traefik/                       # Reverse Proxy (localhost routing)
+│   └── docker-compose.yml
+│
+├── prometheus/                    # Monitoring — Metrics + Node Exporter
+│   ├── docker-compose.yml
+│   └── prometheus.yml
 │
 └── postgres-exporter/             # PostgreSQL Metrics Exporter
     └── docker-compose.yml

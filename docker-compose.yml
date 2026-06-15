@@ -13,6 +13,11 @@ include:
   - influxdb/docker-compose.yml
   - waha/docker-compose.yml
   - postgres-exporter/docker-compose.yml
+  - minio/docker-compose.yml
+  - dozzle/docker-compose.yml
+  - mysql/docker-compose.yml
+  - traefik/docker-compose.yml
+  - prometheus/docker-compose.yml
 
 networks:
   local-dev-network:

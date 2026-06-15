@@ -67,6 +67,26 @@ up-waha: network ## Start WAHA (WhatsApp HTTP API)
 up-postgres-exporter: network ## Start Postgres Exporter
 	$(COMPOSE) up postgres-exporter -d
 
+.PHONY: up-minio
+up-minio: network ## Start MinIO (S3-compatible storage)
+	$(COMPOSE) up minio -d
+
+.PHONY: up-dozzle
+up-dozzle: network ## Start Dozzle (log viewer)
+	$(COMPOSE) up dozzle -d
+
+.PHONY: up-mysql
+up-mysql: network ## Start MySQL
+	$(COMPOSE) up mysql -d
+
+.PHONY: up-traefik
+up-traefik: network ## Start Traefik (reverse proxy)
+	$(COMPOSE) up traefik -d
+
+.PHONY: up-prometheus
+up-prometheus: network ## Start Prometheus + Node Exporter
+	$(COMPOSE) up prometheus node-exporter -d
+
 # ---- Stop services ----
 
 .PHONY: down

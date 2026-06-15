@@ -118,6 +118,14 @@ check_ports() {
         ["InfluxDB"]="8181"
         ["WAHA"]="3232"
         ["Postgres Exporter"]="9187"
+        ["MinIO API"]="9001"
+        ["MinIO Console"]="9002"
+        ["Dozzle"]="8888"
+        ["MySQL"]="3307"
+        ["Traefik Web"]="80"
+        ["Traefik Dashboard"]="8080"
+        ["Prometheus"]="9091"
+        ["Node Exporter"]="9100"
     )
     
     for SERVICE in "${!PORTS[@]}"; do

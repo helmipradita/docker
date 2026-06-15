@@ -1,0 +1,33 @@
+services:
+  traefik:
+    image: traefik:v3.3
+    container_name: traefik
+    restart: unless-stopped
+    command:
+      # Dashboard
+      - "--api.dashboard=true"
+      - "--api.insecure=true"
+      # Entrypoints
+      - "--entrypoints.web.address=:80"
+      - "--entrypoints.traefik.address=:8080"
+      # Providers — auto-detect containers on local-dev-network
+      - "--providers.docker=true"
+      - "--providers.docker.exposedbydefault=false"
+      - "--providers.docker.network=local-dev-network"
+    ports:
+      - "80:80"           # Web entrypoint
+      - "8080:8080"       # Dashboard (:8080/dashboard/)
+    volumes:
+      - "/var/run/docker.sock:/var/run/docker.sock:ro"
+    networks:
+      - local-dev-network
+    deploy:
+      resources:
+        limits:
+          cpus: "0.25"
+          memory: 128M
+
+networks:
+  local-dev-network:
+    external: true
+    name: local-dev-network

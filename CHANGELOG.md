@@ -2,6 +2,37 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.3.0] - 2026-06-15
+
+### Added
+- **Traefik v3.3** — reverse proxy, routes services via `Host(`*`.localhost)`
+  - Dashboard: `http://localhost:8080/dashboard/`
+  - Currently routes: Grafana (`grafana.localhost`), InfluxDB (`influxdb.localhost`)
+- **Prometheus** + **Node Exporter** — metrics collection for monitoring stack
+  - Prometheus UI: `http://localhost:9091`
+  - Scrapes: node-exporter, postgres-exporter, traefik
+  - Grafana data source via `http://prometheus:9090`
+
+### Grafana Stack (lengkap sekarang)
+| Component | Fungsi |
+|---|---|
+| **Grafana** | Visualization dashboard |
+| **Prometheus** | Metrics collector (new) |
+| **Node Exporter** | Host metrics (CPU, RAM, disk) (new) |
+| **Postgres Exporter** | PostgreSQL metrics (exists) |
+| **InfluxDB** | Time series data (exists) |
+
+---
+
+## [2.2.0] - 2026-06-15
+
+### Added
+- **MinIO** — S3-compatible object storage (API: :9001, Console: :9002)
+- **Dozzle** — Docker log viewer web UI (:8888)
+- **MySQL 8.4** — database (port :3307, avoid conflict with existing :3306)
+
+---
+
 ## [2.1.0] - 2026-06-15
 
 ### Changed
