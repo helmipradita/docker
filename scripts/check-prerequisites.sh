@@ -196,13 +196,10 @@ check_memory() {
 check_env_files() {
     print_section "Environment Files"
 
-    # Config is hardcoded in docker-compose.yml — no .env files needed
-    print_info "All configuration is set directly in each docker-compose.yml"
-    print_info "Edit CHANGE_ME_* placeholders in the respective compose file, not .env"
-
-    # Warn if legacy .env files still exist
     if [ -f ".env" ]; then
-        print_warning "Legacy .env file found — config is now in docker-compose.yml, delete this file"
+        print_success ".env file found for local overrides"
+    elif [ -f ".env.example" ]; then
+        print_info "No .env file (using defaults); copy .env.example to .env to customize local passwords"
     fi
 }
 
@@ -300,9 +297,9 @@ main() {
     if [ $ISSUES -eq 0 ]; then
         echo -e "${GREEN}${BOLD}✓ All checks passed! Ready to start services.${NC}"
         echo -e "\n${BOLD}Next steps:${NC}"
-        echo -e "1. Create network: ./create-network.sh"
-        echo -e "2. Start services: cd <service-folder> && docker compose up -d"
-        echo -e "3. Verify setup: ./scripts/verify-setup.sh"
+        echo -e "1. Create network: docker network create local-dev-network"
+        echo -e "2. Start services: make up-postgres   # or: cd <service-folder> && docker compose up -d"
+        echo -e "3. Check status:   make ps"
         exit 0
     else
         echo -e "${RED}${BOLD}✗ $ISSUES issue(s) found. Please fix before continuing.${NC}"

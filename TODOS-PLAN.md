@@ -68,7 +68,6 @@ Tidak ada mekanisme backup volume Docker sama sekali. Jika volume corrupt atau c
 - [ ] **Aksi:** Buat script backup untuk PostgreSQL (`pg_dump`) dan MySQL (`mysqldump`)
 - [ ] **Aksi:** Jadwalkan cron job backup periodik ke folder host (`./backups/`)
 - [ ] **Aksi:** Auto-cleanup backup lebih dari 30 hari
-- [ ] **Catatan:** `sharecar_api_dump.sql` (12MB) ada di root — tandanya dump manual sudah dilakukan, tinggal automation
 
 ### 4. ⚠️ Healthcheck Belum Merata
 

@@ -1,0 +1,18 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    name: Validate Compose & Scripts
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate root docker-compose.yml syntax
+        run: docker compose config --quiet
+      - name: Lint shell scripts
+        run: shellcheck -S warning scripts/*.sh redis-insight/*.sh

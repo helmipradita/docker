@@ -4,7 +4,9 @@ services:
     container_name: redis
     restart: unless-stopped
     command: >
-      sh -c "redis-server --requirepass \"Password123!\" --appendonly yes"
+      sh -c "redis-server --requirepass \"$$REDIS_PASSWORD\" --appendonly yes"
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD:-changeme_redis}
     ports:
       - "6379:6379"
     volumes:
@@ -12,7 +14,7 @@ services:
     networks:
       - local-dev-network
     healthcheck:
-      test: ["CMD-SHELL", "redis-cli --no-auth-warning -a \"Password123!\" ping | grep PONG"]
+      test: ["CMD-SHELL", "redis-cli --no-auth-warning -a \"$$REDIS_PASSWORD\" ping | grep PONG"]
       interval: 10s
       timeout: 5s
       retries: 5
